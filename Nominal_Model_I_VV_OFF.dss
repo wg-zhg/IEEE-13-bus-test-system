@@ -1,0 +1,139 @@
+! Reconstructed IEEE 13-node snapshot. This is an independent implementation.
+Clear
+Set DefaultBaseFrequency=60
+new circuit.IEEE13Nodeckt
+~ basekv=115 pu=1.0001 phases=3 bus1=SourceBus
+~ Angle=30
+~ MVAsc3=20000 MVASC1=21000
+New Transformer.Sub Phases=3 Windings=2   XHL=(8 1000 /)
+~ wdg=1 bus=SourceBus   conn=delta  kv=115  kva=5000   %r=(.5 1000 /)
+~ wdg=2 bus=650             conn=wye    kv=4.16  kva=5000   %r=(.5 1000 /)
+! Reconstructed regulator taps held at 1.0, no RegControl.
+New Transformer.Reg1 phases=1 bank=reg1 XHL=0.01 kVAs=[1666 1666]
+~ Buses=[650.1 RG60.1] kVs=[2.4  2.4] %LoadLoss=0.01
+
+New Transformer.Reg2 phases=1 bank=reg1 XHL=0.01 kVAs=[1666 1666]
+~ Buses=[650.2 RG60.2] kVs=[2.4  2.4] %LoadLoss=0.01
+
+New Transformer.Reg3 phases=1 bank=reg1 XHL=0.01 kVAs=[1666 1666]
+~ Buses=[650.3 RG60.3] kVs=[2.4  2.4] %LoadLoss=0.01
+
+New Transformer.XFM1  Phases=3   Windings=2  XHL=2
+~ wdg=1 bus=633       conn=Wye kv=4.16    kva=500    %r=.55
+~ wdg=2 bus=634       conn=Wye kv=0.480    kva=500    %r=.55
+
+New linecode.mtx601 nphases=3 BaseFreq=60
+~ rmatrix = (0.3465 | 0.1560 0.3375 | 0.1580 0.1535 0.3414 )
+~ xmatrix = (1.0179 | 0.5017 1.0478 | 0.4236 0.3849 1.0348 )
+~ units=mi
+New linecode.mtx602 nphases=3 BaseFreq=60
+~ rmatrix = (0.7526 | 0.1580 0.7475 | 0.1560 0.1535 0.7436 )
+~ xmatrix = (1.1814 | 0.4236 1.1983 | 0.5017 0.3849 1.2112 )
+~ units=mi
+New linecode.mtx603 nphases=2 BaseFreq=60
+~ rmatrix = (1.3238 | 0.2066 1.3294 )
+~ xmatrix = (1.3569 | 0.4591 1.3471 )
+~ units=mi
+New linecode.mtx604 nphases=2 BaseFreq=60
+~ rmatrix = (1.3238 | 0.2066 1.3294 )
+~ xmatrix = (1.3569 | 0.4591 1.3471 )
+~ units=mi
+New linecode.mtx605 nphases=1 BaseFreq=60
+~ rmatrix = (1.3292 )
+~ xmatrix = (1.3475 )
+~ units=mi
+New Linecode.mtx606 nphases=3  Units=mi
+~ Rmatrix=[0.791721  |0.318476  0.781649  |0.28345  0.318476  0.791721  ]
+~ Xmatrix=[0.438352  |0.0276838  0.396697  |-0.0184204  0.0276838  0.438352  ]
+~ Cmatrix=[383.948  |0  383.948  |0  0  383.948  ]
+New linecode.mtx607 nphases=1 BaseFreq=60
+~ rmatrix = (1.3425 )
+~ xmatrix = (0.5124 )
+~ cmatrix = [236]
+~ units=mi
+! Reconstructed connection for 671, 646 and 692. See README.
+New Load.671 Bus1=671.1.2.3  Phases=3 Conn=Wye Model=1 kV=4.16   kW=1155 kvar=660
+New Load.634a Bus1=634.1     Phases=1 Conn=Wye  Model=1 kV=0.277  kW=160   kvar=110
+New Load.634b Bus1=634.2     Phases=1 Conn=Wye  Model=1 kV=0.277  kW=120   kvar=90
+New Load.634c Bus1=634.3     Phases=1 Conn=Wye  Model=1 kV=0.277  kW=120   kvar=90
+New Load.645 Bus1=645.2       Phases=1 Conn=Wye  Model=1 kV=2.4      kW=170   kvar=125
+New Load.646 bus1=646.2.3 phases=2 conn=wye model=2 kv=4.16 kW=230 kvar=132
+
+New Load.675a Bus1=675.1    Phases=1 Conn=Wye  Model=1 kV=2.4  kW=485   kvar=190
+New Load.675b Bus1=675.2    Phases=1 Conn=Wye  Model=1 kV=2.4  kW=68   kvar=60
+New Load.675c Bus1=675.3    Phases=1 Conn=Wye  Model=1 kV=2.4  kW=290   kvar=212
+New Load.611 Bus1=611.3      Phases=1 Conn=Wye  Model=5 kV=2.4  kW=170   kvar=80
+New Load.652 Bus1=652.1      Phases=1 Conn=Wye  Model=2 kV=2.4  kW=128   kvar=86
+New Load.670a Bus1=670.1    Phases=1 Conn=Wye  Model=1 kV=2.4  kW=17    kvar=10
+New Load.670b Bus1=670.2    Phases=1 Conn=Wye  Model=1 kV=2.4  kW=66    kvar=38
+New Load.670c Bus1=670.3    Phases=1 Conn=Wye  Model=1 kV=2.4  kW=117  kvar=68
+
+New Capacitor.Cap1 Bus1=675 phases=3 kVAR=600 kV=4.16
+New Capacitor.Cap2 Bus1=611.3 phases=1 kVAR=100 kV=2.4
+
+New Line.650632    Phases=3 Bus1=RG60.1.2.3   Bus2=632.1.2.3  LineCode=mtx601 Length=2000 units=ft
+New Line.632670    Phases=3 Bus1=632.1.2.3    Bus2=670.1.2.3  LineCode=mtx601 Length=667  units=ft
+New Line.670671    Phases=3 Bus1=670.1.2.3    Bus2=671.1.2.3  LineCode=mtx601 Length=1333 units=ft
+New Line.671680    Phases=3 Bus1=671.1.2.3    Bus2=680.1.2.3  LineCode=mtx601 Length=1000 units=ft
+New Line.632633    Phases=3 Bus1=632.1.2.3    Bus2=633.1.2.3  LineCode=mtx602 Length=500  units=ft
+New Line.632645    Phases=2 Bus1=632.3.2      Bus2=645.3.2    LineCode=mtx603 Length=500  units=ft
+New Line.645646    Phases=2 Bus1=645.3.2      Bus2=646.3.2    LineCode=mtx603 Length=300  units=ft
+
+New Line.671684    Phases=2 Bus1=671.1.3      Bus2=684.1.3    LineCode=mtx604 Length=300  units=ft
+New Line.684611    Phases=1 Bus1=684.3        Bus2=611.3      LineCode=mtx605 Length=300  units=ft
+New Line.684652    Phases=1 Bus1=684.1        Bus2=652.1      LineCode=mtx607 Length=800  units=ft
+
+BatchEdit Load..* vminpu=0.6 vmaxpu=1.40
+
+! Eliminated 692. Line charging is represented by the end shunts below.
+New Linecode.Eq nphases=3 units=none
+~ rmatrix=[0.194931127519837 | 0.0784125718798015 0.192451290763356 | 0.0697887651727798 0.0784125718798014 0.194931127519837]
+~ xmatrix=[0.107927733078542 | 0.00681623253074226 0.0976717772920749 | -0.00453518114285896 0.00681623253074227 0.107927733078542]
+~ cmatrix=[0|0 0|0 0 0]
+New Line.671675 phases=3 bus1=671 bus2=675 linecode=Eq length=1 units=none
+New Reactor.sh671 phases=3 bus1=671.1.2.3 bus2=671.0.0.0 conn=wye parallel=no
+~ rmatrix=[0.0177486679516173 | 0.00713792935827805 0.0175192922751427 | 0.0063531211335067 0.00713757969759139 0.0177486679526674]
+~ xmatrix=[-56119.9094280362 | 0.000620299576981196 -56119.9103637225 | -0.000412242511445119 0.00062449547933783 -56119.9094308335]
+New Reactor.sh675 phases=3 bus1=675.1.2.3 bus2=675.0.0.0 conn=wye parallel=no
+~ rmatrix=[0.0283978626981403 | 0.0114215934079221 0.0280314214608108 | 0.0101645721868201 0.0114201947689693 0.0283978626920811]
+~ xmatrix=[-56119.9035369783 | 0.000993742982463195 -56119.9050293206 | -0.000660142610884854 0.000998638199866967 -56119.9035327824]
+
+! Local injections transferred from 692. Independent single-phase PV systems.
+New Load.M671_1 bus1=671.1 phases=1 conn=wye model=5 kv=2.40177711982884 kW=32.88461896929 kvar=29.03850517652 vminpu=.6 vmaxpu=1.4
+New PVSystem.PV671_1 bus1=671.1 phases=1 kV=2.40177711982884 kVA=76.92311193732 Pmpp=76.92311193732 irrad=0.5 PF=1 %cutin=0 %cutout=0 WattPriority=True vminpu=.6 vmaxpu=1.4
+New XYcurve.VV671_1 npts=4 Xarray=[0.9628551412043 0.9928551412043 1.032855141204 1.062855141204] Yarray=[1 0 0 -1]
+New InvControl.I671_1 DERList=[PVSystem.PV671_1] mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VV671_1 RefReactivePower=VARAVAL VarChangeTolerance=1e-9 VoltageChangeTolerance=1e-11
+
+New Load.M671_2 bus1=671.2 phases=1 conn=wye model=5 kv=2.40177711982884 kW=8.657898793734e-06 kvar=-1.170990717748e-05 vminpu=.6 vmaxpu=1.4
+New PVSystem.PV671_2 bus1=671.2 phases=1 kV=2.40177711982884 kVA=76.92310861003 Pmpp=76.92310861003 irrad=0.5 PF=1 %cutin=0 %cutout=0 WattPriority=True vminpu=.6 vmaxpu=1.4
+New XYcurve.VV671_2 npts=4 Xarray=[0.9443223049797 0.9743223049797 1.01432230498 1.04432230498] Yarray=[1 0 0 -1]
+New InvControl.I671_2 DERList=[PVSystem.PV671_2] mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VV671_2 RefReactivePower=VARAVAL VarChangeTolerance=1e-9 VoltageChangeTolerance=1e-11
+
+New Load.M671_3 bus1=671.3 phases=1 conn=wye model=5 kv=2.40177711982884 kW=32.88460316666 kvar=29.03848928309 vminpu=.6 vmaxpu=1.4
+New PVSystem.PV671_3 bus1=671.3 phases=1 kV=2.40177711982884 kVA=76.92311193732 Pmpp=76.92311193732 irrad=0.5 PF=1 %cutin=0 %cutout=0 WattPriority=True vminpu=.6 vmaxpu=1.4
+New XYcurve.VV671_3 npts=4 Xarray=[0.9540513132434 0.9840513132434 1.024051313243 1.054051313243] Yarray=[1 0 0 -1]
+New InvControl.I671_3 DERList=[PVSystem.PV671_3] mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VV671_3 RefReactivePower=VARAVAL VarChangeTolerance=1e-9 VoltageChangeTolerance=1e-11
+
+New Load.M675_1 bus1=675.1 phases=1 conn=wye model=5 kv=2.40177711982884 kW=52.61539035086 kvar=46.46160828243 vminpu=.6 vmaxpu=1.4
+New PVSystem.PV675_1 bus1=675.1 phases=1 kV=2.40177711982884 kVA=123.0769790997 Pmpp=123.0769790997 irrad=0.5 PF=1 %cutin=0 %cutout=0 WattPriority=True vminpu=.6 vmaxpu=1.4
+New XYcurve.VV675_1 npts=4 Xarray=[0.9427711417129 0.9727711417129 1.012771141713 1.042771141713] Yarray=[1 0 0 -1]
+New InvControl.I675_1 DERList=[PVSystem.PV675_1] mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VV675_1 RefReactivePower=VARAVAL VarChangeTolerance=1e-9 VoltageChangeTolerance=1e-11
+
+New Load.M675_2 bus1=675.2 phases=1 conn=wye model=5 kv=2.40177711982884 kW=1.385263806885e-05 kvar=-1.873585148344e-05 vminpu=.6 vmaxpu=1.4
+New PVSystem.PV675_2 bus1=675.2 phases=1 kV=2.40177711982884 kVA=123.0769737761 Pmpp=123.0769737761 irrad=0.5 PF=1 %cutin=0 %cutout=0 WattPriority=True vminpu=.6 vmaxpu=1.4
+New XYcurve.VV675_2 npts=4 Xarray=[0.9524085213138 0.9824085213138 1.022408521314 1.052408521314] Yarray=[1 0 0 -1]
+New InvControl.I675_2 DERList=[PVSystem.PV675_2] mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VV675_2 RefReactivePower=VARAVAL VarChangeTolerance=1e-9 VoltageChangeTolerance=1e-11
+
+New Load.M675_3 bus1=675.3 phases=1 conn=wye model=5 kv=2.40177711982884 kW=52.61536506666 kvar=46.46158285294 vminpu=.6 vmaxpu=1.4
+New PVSystem.PV675_3 bus1=675.3 phases=1 kV=2.40177711982884 kVA=123.0769790997 Pmpp=123.0769790997 irrad=0.5 PF=1 %cutin=0 %cutout=0 WattPriority=True vminpu=.6 vmaxpu=1.4
+New XYcurve.VV675_3 npts=4 Xarray=[0.9477612265484 0.9777612265484 1.017761226548 1.047761226548] Yarray=[1 0 0 -1]
+New InvControl.I675_3 DERList=[PVSystem.PV675_3] mode=VOLTVAR voltage_curvex_ref=rated vvc_curve=VV675_3 RefReactivePower=VARAVAL VarChangeTolerance=1e-9 VoltageChangeTolerance=1e-11
+
+BatchEdit InvControl..* enabled=no
+
+! End of element definitions
+
+Set maxiterations=1000 maxcontroliter=1000 tolerance=1e-11
+Set Voltagebases=[115,4.16,.48]
+CalcVoltageBases
+Solve
